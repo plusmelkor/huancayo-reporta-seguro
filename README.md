@@ -69,7 +69,7 @@ Elige una de estas tres formas de tener PHP y MySQL.
 
 #### Opción C: instalador oficial de Laravel + MySQL
 
-1. En **PowerShell como administrador**, ejecuta el comando de la sección *Installing PHP* de [[laravel.com/docs/installation](https://laravel.com/docs/installation)](https://laravel.com/php/docs/installation#installing-php). Instala PHP, Composer y el comando `laravel`.
+1. En **PowerShell como administrador**, ejecuta el comando de la sección *Installing PHP* de [[laravel.com/docs/installation](https://laravel.com/php/docs/installation#installing-php)]. Instala PHP, Composer y el comando `laravel`.
 2. Instala **MySQL Community Server** desde [dev.mysql.com](https://dev.mysql.com/downloads/) y anota la contraseña de `root`.
 
 ### Pasos comunes
