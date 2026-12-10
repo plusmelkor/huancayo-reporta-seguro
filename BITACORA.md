@@ -10,6 +10,8 @@ Registro de las actividades de instalación y desarrollo, en orden cronológico.
 | 10/12/2026 | 10:49 | Configuración de `php.ini` | Extensiones requeridas por Laravel y Composer activadas |
 | 10/12/2026 | 10:57 | Instalación de Composer | Instalado desde [getcomposer.org/download](https://getcomposer.org/download/) |
 | 10/12/2026 | 11:13 | Comprobación de la instalación | `php -v` y `composer -V` ejecutados |
+| 10/12/2026 | 12:08 | Instalación de Git 2.56.1.2 | Instalado desde [git-scm.com/download/win](https://git-scm.com/download/win) |
+| 10/12/2026 | 12:32 | Comprobación y configuración de Git | `git --version` ejecutado; nombre y correo de los commits configurados |
 
 ## Detalle
 
@@ -52,3 +54,36 @@ composer -V
 Resultado:
 
 ![Salida de php -v y composer -V en la terminal, con las versiones instaladas de PHP y Composer](docs/img/instalacion-completa-php-composer.jpg)
+
+### 10/12/2026 · 12:08 – Instalación de Git
+
+Git se usa para llevar el historial de commits del proyecto y subirlo al repositorio de GitHub.
+
+- Versión: Git for Windows 2.56.1.2.
+- Fuente: [git-scm.com/download/win](https://git-scm.com/download/win).
+- Opciones del instalador (se mantuvieron las predeterminadas):
+
+| Pantalla | Opción elegida | Motivo |
+| --- | --- | --- |
+| PATH | Git from the command line and also from 3rd-party software | Permite usar `git` desde CMD y PowerShell. |
+| SSH | Use bundled OpenSSH | La conexión con GitHub se hace por HTTPS. |
+| HTTPS | Native Windows Secure Channel | Usa los certificados de Windows. |
+| Saltos de línea | Checkout Windows-style, commit Unix-style | Recomendado en Windows; el repositorio queda con LF. |
+| Terminal de Git Bash | MinTTY | No afecta: se trabaja en CMD. |
+| `git pull` | Merge | Opción más segura para un solo desarrollador. |
+| Credenciales | Git Credential Manager | Inicia sesión en GitHub por el navegador y guarda el acceso. |
+| Opciones extra | File system caching | Mejora el rendimiento. |
+
+### 10/12/2026 · 12:32 – Comprobación y configuración de Git
+
+En una ventana nueva de CMD se comprobó la instalación y se configuró la identidad que aparecerá en los commits:
+
+```bash
+git --version
+git config --global user.name "Aldo Borrero"
+git config --global user.email "aldo.borrero.rojas@gmail.com"
+```
+
+Resultado:
+
+![Salida de git --version (git version 2.56.1.windows.2) y configuración del nombre y correo de Git en CMD](docs/img/instalacion-y-configuracion-git.jpg)
