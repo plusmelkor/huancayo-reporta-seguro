@@ -13,6 +13,7 @@ Registro de las actividades de instalación y desarrollo, en orden cronológico.
 | 10/12/2026 | 12:08 | Instalación de Git 2.56.1.2 | Instalado desde [git-scm.com/download/win](https://git-scm.com/download/win) |
 | 10/12/2026 | 12:32 | Comprobación y configuración de Git | `git --version` ejecutado; nombre y correo de los commits configurados |
 | 10/12/2026 | 12:39 | Creación del proyecto Laravel y vinculación con el repositorio | Proyecto en `C:\proyectos\huancayo-reporta-seguro` conectado a GitHub |
+| 10/12/2026 | 13:03 | Primer commit del proyecto completo | Proyecto Laravel base subido a GitHub |
 
 ## Detalle
 
@@ -128,3 +129,25 @@ Resultado:
 ![Creación del proyecto Laravel y vinculación con el repositorio: captura 3 de 4](docs/img/creacion-vinculacion-repositorio03.jpg)
 
 ![Creación del proyecto Laravel y vinculación con el repositorio: captura 4 de 4](docs/img/creacion-vinculacion-repositorio04.jpg)
+
+### 10/12/2026 · 13:03 – Primer commit del proyecto completo
+
+Se registraron en Git los archivos del Laravel base que aún no estaban en el repositorio y se subieron a GitHub. Antes del commit se comprobó con `git status` que no aparecieran `.env` (contiene claves) ni `vendor/` (dependencias); ambos quedan excluidos por el `.gitignore` de Laravel.
+
+```powershell
+git status
+git add .
+git commit -m "Agrega proyecto Laravel base completo"
+git push
+```
+
+| Comando | Función |
+| --- | --- |
+| `git status` | Lista los archivos nuevos o modificados. |
+| `git add .` | Prepara todos los cambios para el commit. |
+| `git commit -m "…"` | Guarda los cambios en el historial con un mensaje descriptivo. |
+| `git push` | Sube el commit a GitHub. La primera vez se inició sesión en GitHub desde el navegador (Git Credential Manager). |
+
+Resultado:
+
+![Primer commit y git push del proyecto Laravel completo a GitHub](docs/img/proyecto-completo.jpg)
