@@ -15,7 +15,8 @@ Registro de las actividades de instalación y desarrollo, en orden cronológico.
 | 10/12/2026 | 12:39 | Creación del proyecto Laravel y vinculación con el repositorio | Proyecto en `C:\proyectos\huancayo-reporta-seguro` conectado a GitHub |
 | 10/12/2026 | 13:03 | Primer commit del proyecto completo | Proyecto Laravel base subido a GitHub |
 | 10/12/2026 | 16:15 | Base de datos, `.env` y primera ejecución | Sistema funcionando en `http://127.0.0.1:8000` |
-| 10/12/2026 | 16:33 | Pruebas automáticas | 13 de 14 pruebas aprobadas; se corrigió la prueba de ubicación fuera de Huancayo |
+| 10/12/2026 | 16:33 | Pruebas automáticas | 14 de 14 pruebas aprobadas (41 aserciones), tras corregir la prueba de ubicación fuera de Huancayo |
+| 10/12/2026 | 16:49 | Prueba manual por roles | En curso: visitante sin sesión aprobado |
 
 ## Detalle
 
@@ -226,7 +227,54 @@ php artisan test
 
 Falló `no se acepta una ubicacion fuera de huancayo` con el mensaje `Session missing error: latitud`.
 
+![Primera ejecución de php artisan test: 13 pruebas aprobadas y 1 fallida](docs/img/pruebas-automaticas-01.jpg)
+
 - **Causa:** era un error en la prueba, no en el sistema. Usaba las coordenadas de Lima (-12.0464, -77.0428) como ejemplo de ubicación externa y esperaba que la latitud y la longitud fueran rechazadas. La latitud de Lima está dentro del rango permitido para Huancayo (-12.20 a -11.95); Lima está al oeste, no al norte ni al sur. Por eso el sistema rechazó correctamente solo la longitud.
 - **Corrección:** en `tests/Feature/ReporteTest.php` se reemplazaron las coordenadas por las de Cusco (-13.5320, -71.9675), cuya latitud y longitud quedan fuera del área de Huancayo. La validación del sistema (`ReporteRequest`) no se modificó.
 
-**Segunda ejecución:** _pendiente de agregar el resultado y la captura._
+**Segunda ejecución: 14 de 14 pruebas aprobadas** (41 aserciones, 0,63 s).
+
+| Grupo | Pruebas | Qué comprueban |
+| --- | --- | --- |
+| `Unit\ExampleTest` | 1 | Prueba base de Laravel. |
+| `Feature\ExampleTest` | 1 | Las páginas públicas responden. |
+| `Feature\ReporteTest` | 12 | Autenticación, validación de ubicación, estado inicial pendiente, privacidad del mapa público, permisos por rol, moderación con historial y registro sin elección de rol. |
+
+![Segunda ejecución de php artisan test: 14 pruebas aprobadas con 41 aserciones](docs/img/pruebas-automaticas-02.jpg)
+
+### 10/12/2026 · 16:49 – Prueba manual por roles
+
+Se recorrió la aplicación en el navegador con cada tipo de usuario, con el servidor de desarrollo en `http://127.0.0.1:8000`.
+
+#### A. Visitante sin sesión
+
+| # | Prueba | Resultado esperado | Resultado |
+| --- | --- | --- | --- |
+| 1 | Página de inicio (`/`) | Carga el inicio con los últimos reportes verificados | ✅ Correcto |
+| 2 | Mapa (`/mapa`) | Muestra solo los reportes verificados, con ubicación aproximada y sin autor | ✅ Correcto: 7 reportes |
+| 3 | Estadísticas (`/estadisticas`) | Muestra totales por tipo de delito, franja horaria y distrito | ✅ Correcto |
+| 4 | Crear reporte sin sesión (`/reportes/create`) | Redirige al inicio de sesión | ✅ Correcto: redirige a `/login` |
+
+![Página de inicio para visitantes](docs/img/manual-01-inicio.jpg)
+
+![Mapa de zonas de riesgo con 7 reportes verificados](docs/img/manual-02-mapa.jpg)
+
+![Estadísticas por tipo de delito, franja horaria y distrito](docs/img/manual-03-estadisticas.jpg)
+
+![Redirección al inicio de sesión al intentar crear un reporte sin sesión](docs/img/manual-04-requiere-login.jpg)
+
+#### B. Vecino
+
+_Pendiente._
+
+#### C. Moderador
+
+_Pendiente._
+
+#### D. Administrador
+
+_Pendiente._
+
+#### E. Diseño responsivo
+
+_Pendiente._
