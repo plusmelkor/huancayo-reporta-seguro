@@ -234,8 +234,6 @@ tests/Feature/                      pruebas funcionales
 | Leaflet | BSD-2-Clause |
 | Datos de OpenStreetMap | ODbL 1.0 (atribución visible en el mapa) |
 
-Detalle en [`CREDITOS.md`](CREDITOS.md).
-
 ## Autor
 
 **Aldo Fabrizio Borrero Rojas** – Programación Web, Universidad Continental.
