@@ -77,7 +77,7 @@ Elige una de estas tres formas de tener PHP y MySQL.
 **1. Clonar el repositorio**
 
 ```bash
-git clone [URL-DEL-REPOSITORIO] huancayo-reporta-seguro
+git clone https://github.com/plusmelkor/huancayo-reporta-seguro.git
 cd huancayo-reporta-seguro
 ```
 
@@ -233,6 +233,8 @@ tests/Feature/                      pruebas funcionales
 | Bootstrap 5 | MIT |
 | Leaflet | BSD-2-Clause |
 | Datos de OpenStreetMap | ODbL 1.0 (atribución visible en el mapa) |
+
+Detalle en [`CREDITOS.md`](CREDITOS.md).
 
 ## Autor
 
