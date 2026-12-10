@@ -16,7 +16,7 @@ Registro de las actividades de instalación y desarrollo, en orden cronológico.
 | 10/12/2026 | 13:03 | Primer commit del proyecto completo | Proyecto Laravel base subido a GitHub |
 | 10/12/2026 | 16:15 | Base de datos, `.env` y primera ejecución | Sistema funcionando en `http://127.0.0.1:8000` |
 | 10/12/2026 | 16:33 | Pruebas automáticas | 14 de 14 pruebas aprobadas (41 aserciones), tras corregir la prueba de ubicación fuera de Huancayo |
-| 10/12/2026 | 16:49 | Prueba manual por roles | En curso: visitante sin sesión aprobado |
+| 10/12/2026 | 16:49 | Prueba manual por roles | En curso: visitante y vecino aprobados |
 
 ## Detalle
 
@@ -263,9 +263,27 @@ Se recorrió la aplicación en el navegador con cada tipo de usuario, con el ser
 
 ![Redirección al inicio de sesión al intentar crear un reporte sin sesión](docs/img/manual-04-requiere-login.jpg)
 
-#### B. Vecino
+#### B. Vecino (`vecino@demo.test`)
 
-_Pendiente._
+| # | Prueba | Resultado esperado | Resultado |
+| --- | --- | --- | --- |
+| 5 | Crear un reporte (`/reportes/create`) | Se guarda con ubicación en el mapa, anonimato y declaración de veracidad | ✅ Correcto: reporte #10 creado |
+| 6 | Estado del reporte creado | Queda «Pendiente de revisión» y se registra en el historial | ✅ Correcto |
+| 7 | Editar el reporte (`/reportes/10/edit`) | Permite editar mientras siga pendiente | ✅ Correcto |
+| 8 | Entrar a `/admin/categorias` | Acceso denegado (403) | ✅ Correcto: «Acceso no permitido» |
+
+![Formulario de nuevo reporte con ubicación, anonimato y declaración de veracidad](docs/img/manual-05-crear-reporte.jpg)
+
+![Reporte #10 enviado y pendiente de revisión, con su historial](docs/img/manual-06-reporte-pendiente.jpg)
+
+![Edición del reporte #10 mientras sigue pendiente](docs/img/manual-07-editar-reporte.jpg)
+
+![Página de acceso no permitido al intentar entrar a la administración como vecino](docs/img/manual-08-acceso-denegado.jpg)
+
+Observaciones:
+
+- **Hora del reporte:** el reporte figura enviado a las 22:18, cuando la hora local era cerca de las 17:18, es decir, 5 horas más. Laravel usa por defecto la zona horaria UTC, y Perú está en UTC−5. Se corrigió configurando `'timezone' => 'America/Lima'` en `config/app.php`. Los reportes creados antes del cambio conservan la hora en UTC.
+- **Foto:** el reporte se envió sin foto, por lo que la carga de imágenes queda pendiente de probar.
 
 #### C. Moderador
 
