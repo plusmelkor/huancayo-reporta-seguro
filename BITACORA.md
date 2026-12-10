@@ -16,7 +16,7 @@ Registro de las actividades de instalación y desarrollo, en orden cronológico.
 | 10/12/2026 | 13:03 | Primer commit del proyecto completo | Proyecto Laravel base subido a GitHub |
 | 10/12/2026 | 16:15 | Base de datos, `.env` y primera ejecución | Sistema funcionando en `http://127.0.0.1:8000` |
 | 10/12/2026 | 16:33 | Pruebas automáticas | 14 de 14 pruebas aprobadas (41 aserciones), tras corregir la prueba de ubicación fuera de Huancayo |
-| 10/12/2026 | 16:49 | Prueba manual por roles | En curso: visitante, vecino, moderador y administrador aprobados |
+| 10/12/2026 | 16:49 | Prueba manual por roles | 15 de 15 pruebas aprobadas; se corrigieron la zona horaria y el idioma de las fechas |
 
 ## Detalle
 
@@ -324,4 +324,12 @@ Observaciones:
 
 #### E. Diseño responsivo
 
-_Pendiente._
+| # | Prueba | Resultado esperado | Resultado |
+| --- | --- | --- | --- |
+| 15 | Vista de celular con las herramientas de desarrollo de Chrome (F12, *Toggle device toolbar*), a 562 px de ancho | El menú se convierte en botón desplegable y las tarjetas se apilan en una columna | ✅ Correcto |
+
+![Página de inicio en vista de celular, con menú desplegable y tarjetas apiladas](docs/img/manual-15-responsive.jpg)
+
+#### Resumen de la prueba manual
+
+Se aprobaron las 15 pruebas: 4 del visitante, 4 del vecino, 3 del moderador, 3 del administrador y 1 de diseño responsivo. Durante la prueba se corrigieron dos detalles de configuración: la zona horaria (`America/Lima`) y el idioma de las fechas (`es`).
