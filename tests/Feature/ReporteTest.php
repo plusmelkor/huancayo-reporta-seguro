@@ -78,7 +78,9 @@ class ReporteTest extends TestCase
         $vecino = User::factory()->create();
 
         $this->actingAs($vecino)
-            ->post(route('reportes.store'), $this->datosValidos(['latitud' => -12.0464, 'longitud' => -77.0428])) // Lima
+            // Cusco: latitud y longitud quedan fuera del área de Huancayo.
+            // (Lima no sirve: su latitud, -12.05, cae dentro del rango de Huancayo).
+            ->post(route('reportes.store'), $this->datosValidos(['latitud' => -13.5320, 'longitud' => -71.9675]))
             ->assertSessionHasErrors(['latitud', 'longitud']);
     }
 
