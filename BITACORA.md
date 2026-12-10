@@ -12,6 +12,7 @@ Registro de las actividades de instalación y desarrollo, en orden cronológico.
 | 10/12/2026 | 11:13 | Comprobación de la instalación | `php -v` y `composer -V` ejecutados |
 | 10/12/2026 | 12:08 | Instalación de Git 2.56.1.2 | Instalado desde [git-scm.com/download/win](https://git-scm.com/download/win) |
 | 10/12/2026 | 12:32 | Comprobación y configuración de Git | `git --version` ejecutado; nombre y correo de los commits configurados |
+| 10/12/2026 | 12:39 | Creación del proyecto Laravel y vinculación con el repositorio | Proyecto en `C:\proyectos\huancayo-reporta-seguro` conectado a GitHub |
 
 ## Detalle
 
@@ -87,3 +88,43 @@ git config --global user.email "aldo.borrero.rojas@gmail.com"
 Resultado:
 
 ![Salida de git --version (git version 2.56.1.windows.2) y configuración del nombre y correo de Git en CMD](docs/img/instalacion-y-configuracion-git.jpg)
+
+### 10/12/2026 · 12:39 – Creación del proyecto Laravel y vinculación con el repositorio
+
+El repositorio de GitHub solo contenía los archivos propios del proyecto (código, documentación e imágenes), sin `composer.json` ni la carpeta `vendor`. Por eso se creó primero un proyecto Laravel base con Composer y luego se copiaron encima los archivos del repositorio, incluida la carpeta oculta `.git`, para que el proyecto quedara conectado a GitHub.
+
+Comandos ejecutados en PowerShell:
+
+```powershell
+# 1. Crear el proyecto Laravel base
+mkdir C:\proyectos
+cd C:\proyectos
+composer create-project laravel/laravel huancayo-reporta-seguro
+
+# 2. Clonar el repositorio y copiar sus archivos sobre el proyecto
+git clone https://github.com/plusmelkor/huancayo-reporta-seguro.git repo-temp
+robocopy repo-temp huancayo-reporta-seguro /E
+Remove-Item repo-temp -Recurse -Force
+
+# 3. Comprobar la vinculación con GitHub
+cd huancayo-reporta-seguro
+git status
+```
+
+| Comando | Función |
+| --- | --- |
+| `composer create-project` | Descarga Laravel y sus dependencias (`vendor`) y genera el archivo `.env`. |
+| `git clone` | Descarga el repositorio de GitHub en una carpeta temporal. |
+| `robocopy … /E` | Copia todos los archivos y subcarpetas del repositorio sobre el proyecto, reemplazando los de Laravel base. |
+| `Remove-Item … -Recurse -Force` | Elimina la carpeta temporal. |
+| `git status` | Confirma que la carpeta es un repositorio Git en la rama `main` y lista los archivos de Laravel base aún no subidos. |
+
+Resultado:
+
+![Creación del proyecto Laravel y vinculación con el repositorio: captura 1 de 4](docs/img/creacion-vinculacion-repositorio01.jpg)
+
+![Creación del proyecto Laravel y vinculación con el repositorio: captura 2 de 4](docs/img/creacion-vinculacion-repositorio02.jpg)
+
+![Creación del proyecto Laravel y vinculación con el repositorio: captura 3 de 4](docs/img/creacion-vinculacion-repositorio03.jpg)
+
+![Creación del proyecto Laravel y vinculación con el repositorio: captura 4 de 4](docs/img/creacion-vinculacion-repositorio04.jpg)
