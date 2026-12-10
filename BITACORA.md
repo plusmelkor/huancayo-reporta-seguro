@@ -14,6 +14,7 @@ Registro de las actividades de instalación y desarrollo, en orden cronológico.
 | 10/12/2026 | 12:32 | Comprobación y configuración de Git | `git --version` ejecutado; nombre y correo de los commits configurados |
 | 10/12/2026 | 12:39 | Creación del proyecto Laravel y vinculación con el repositorio | Proyecto en `C:\proyectos\huancayo-reporta-seguro` conectado a GitHub |
 | 10/12/2026 | 13:03 | Primer commit del proyecto completo | Proyecto Laravel base subido a GitHub |
+| 10/12/2026 | 16:15 | Base de datos, `.env` y primera ejecución | Sistema funcionando en `http://127.0.0.1:8000` |
 
 ## Detalle
 
@@ -151,3 +152,63 @@ git push
 Resultado:
 
 ![Primer commit y git push del proyecto Laravel completo a GitHub](docs/img/proyecto-completo.jpg)
+
+### 10/12/2026 · 16:15 – Base de datos, configuración del `.env` y primera ejecución
+
+**1. Creación de la base de datos**
+
+Con Apache y MySQL encendidos en el panel de XAMPP, se creó la base de datos desde phpMyAdmin (`http://localhost/phpmyadmin`):
+
+| Campo | Valor |
+| --- | --- |
+| Nombre | `huancayo_reporta_seguro` |
+| Cotejamiento | `utf8mb4_unicode_ci` |
+
+Se eligió `utf8mb4_unicode_ci` porque admite cualquier carácter (tildes, ñ y emojis), compara textos sin distinguir mayúsculas de minúsculas y es el cotejamiento que Laravel usa por defecto en `config/database.php`.
+
+**2. Configuración del archivo `.env`**
+
+Se reemplazó la conexión por defecto (SQLite) por la de MySQL:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=huancayo_reporta_seguro
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+El archivo `.env` no se sube al repositorio, porque está excluido en `.gitignore`.
+
+**3. Migraciones, datos de prueba y ejecución**
+
+```powershell
+php artisan migrate:fresh --seed
+php artisan storage:link
+php artisan serve
+```
+
+| Comando | Función |
+| --- | --- |
+| `php artisan migrate:fresh --seed` | Crea todas las tablas y carga las categorías, los distritos, los usuarios de prueba y los reportes de demostración. |
+| `php artisan storage:link` | Enlaza `storage/app/public` con `public/storage` para que se muestren las fotos de los reportes. |
+| `php artisan serve` | Inicia el servidor de desarrollo en `http://127.0.0.1:8000`. |
+
+Usuarios de prueba:
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Administrador | admin@demo.test | Demo2026 |
+| Moderador | moderador@demo.test | Demo2026 |
+| Vecino | vecino@demo.test | Demo2026 |
+
+Resultado: el sistema quedó funcionando en `http://127.0.0.1:8000`.
+
+![Creación de la base de datos huancayo_reporta_seguro en phpMyAdmin](docs/img/creacion-base-datos.jpg)
+
+![Preparación de la base de datos con migraciones y datos de prueba](docs/img/preparacion-test.jpg)
+
+![Servidor de desarrollo iniciado con php artisan serve](docs/img/sever.jpg)
+
+![Huancayo Reporta Seguro en ejecución en el navegador](docs/img/en-ejecucion.jpg)
