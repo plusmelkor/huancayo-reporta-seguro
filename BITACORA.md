@@ -16,7 +16,7 @@ Registro de las actividades de instalación y desarrollo, en orden cronológico.
 | 10/12/2026 | 13:03 | Primer commit del proyecto completo | Proyecto Laravel base subido a GitHub |
 | 10/12/2026 | 16:15 | Base de datos, `.env` y primera ejecución | Sistema funcionando en `http://127.0.0.1:8000` |
 | 10/12/2026 | 16:33 | Pruebas automáticas | 14 de 14 pruebas aprobadas (41 aserciones), tras corregir la prueba de ubicación fuera de Huancayo |
-| 10/12/2026 | 16:49 | Prueba manual por roles | En curso: visitante y vecino aprobados |
+| 10/12/2026 | 16:49 | Prueba manual por roles | En curso: visitante, vecino y moderador aprobados |
 
 ## Detalle
 
@@ -285,9 +285,28 @@ Observaciones:
 - **Hora del reporte:** el reporte figura enviado a las 22:18, cuando la hora local era cerca de las 17:18, es decir, 5 horas más. Laravel usa por defecto la zona horaria UTC, y Perú está en UTC−5. Se corrigió configurando `'timezone' => 'America/Lima'` en `config/app.php`. Los reportes creados antes del cambio conservan la hora en UTC.
 - **Foto:** el reporte se envió sin foto, por lo que la carga de imágenes queda pendiente de probar.
 
-#### C. Moderador
+#### C. Moderador (`moderador@demo.test`)
 
-_Pendiente._
+| # | Prueba | Resultado esperado | Resultado |
+| --- | --- | --- | --- |
+| 9 | Bandeja de moderación (`/moderacion`) | Lista los reportes pendientes con filtros por distrito y tipo | ✅ Correcto: 3 pendientes, incluido el #10 |
+| 10 | Verificar el reporte #10 | Pasa a «Verificado» y aparece en el mapa público sin autor | ✅ Correcto: el mapa pasó de 7 a 8 reportes |
+| 11 | Rechazar el reporte #9 sin motivo | No se permite; pide el motivo del rechazo | ✅ Correcto: «Indica el motivo del rechazo» |
+
+![Bandeja de moderación con los reportes pendientes de revisión](docs/img/manual-09-moderacion.jpg)
+
+![Reporte #10 verificado y publicado en el mapa sin datos del autor](docs/img/manual-10-reporte-verificado.jpg)
+
+![Intento de rechazo sin motivo: el sistema exige indicarlo](docs/img/manual-11-rechazo-sin-motivo.jpg)
+
+Observaciones:
+
+- **Fechas relativas en inglés y en el futuro:** la columna «Recibido» mostraba «3 hours from now». Hubo dos causas:
+  1. Los reportes se guardaron con la hora UTC antes de cambiar la zona horaria a `America/Lima`, por eso aparecen 5 horas en el futuro.
+  2. Las fechas relativas se mostraban en inglés.
+- **Corrección:**
+  - Se configuró `APP_LOCALE=es` en `.env` y se agregó `Carbon::setLocale(config('app.locale'))` en `app/Providers/AppServiceProvider.php`.
+  - Se regeneró la base de datos con `php artisan migrate:fresh --seed`, para que los datos de demostración se creen con la hora de Lima.
 
 #### D. Administrador
 
