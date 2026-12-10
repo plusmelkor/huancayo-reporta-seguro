@@ -16,7 +16,7 @@ Registro de las actividades de instalación y desarrollo, en orden cronológico.
 | 10/12/2026 | 13:03 | Primer commit del proyecto completo | Proyecto Laravel base subido a GitHub |
 | 10/12/2026 | 16:15 | Base de datos, `.env` y primera ejecución | Sistema funcionando en `http://127.0.0.1:8000` |
 | 10/12/2026 | 16:33 | Pruebas automáticas | 14 de 14 pruebas aprobadas (41 aserciones), tras corregir la prueba de ubicación fuera de Huancayo |
-| 10/12/2026 | 16:49 | Prueba manual por roles | En curso: visitante, vecino y moderador aprobados |
+| 10/12/2026 | 16:49 | Prueba manual por roles | En curso: visitante, vecino, moderador y administrador aprobados |
 
 ## Detalle
 
@@ -308,9 +308,19 @@ Observaciones:
   - Se configuró `APP_LOCALE=es` en `.env` y se agregó `Carbon::setLocale(config('app.locale'))` en `app/Providers/AppServiceProvider.php`.
   - Se regeneró la base de datos con `php artisan migrate:fresh --seed`, para que los datos de demostración se creen con la hora de Lima.
 
-#### D. Administrador
+#### D. Administrador (`admin@demo.test`)
 
-_Pendiente._
+| # | Prueba | Resultado esperado | Resultado |
+| --- | --- | --- | --- |
+| 12 | Categorías (`/admin/categorias`) | Permite crear, editar y eliminar categorías | ✅ Creación correcta: se agregó «Raqueteo». La edición y la eliminación están disponibles en la tabla |
+| 13 | Distritos (`/admin/distritos`) | Lista los distritos con su centro en el mapa, su número de reportes y su estado | ✅ Correcto: Chilca, El Tambo y Huancayo activos |
+| 14 | Usuarios y roles (`/admin/usuarios`) | Permite asignar el rol de cada usuario, pero no cambiar el propio | ✅ Correcto: el administrador figura como «Administrador (tú)», sin selector de rol |
+
+![Categoría «Raqueteo» creada en la administración de categorías](docs/img/manual-12-crud-categorias.jpg)
+
+![Administración de distritos](docs/img/manual-13-distritos.jpg)
+
+![Administración de usuarios y roles](docs/img/manual-14-cambio-rol.jpg)
 
 #### E. Diseño responsivo
 
